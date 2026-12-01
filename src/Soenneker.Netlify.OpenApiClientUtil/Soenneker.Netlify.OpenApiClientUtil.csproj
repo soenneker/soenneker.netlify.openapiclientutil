@@ -44,7 +44,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.Netlify.HttpClients" Version="11.0.185" />
+        <PackageReference Include="Soenneker.Netlify.HttpClients" Version="11.0.186" />
         <PackageReference Include="Soenneker.Netlify.OpenApiClient" Version="11.0.85" />
     </ItemGroup>
 </Project>
