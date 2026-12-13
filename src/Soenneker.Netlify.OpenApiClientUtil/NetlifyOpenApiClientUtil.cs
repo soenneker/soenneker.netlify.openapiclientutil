@@ -18,9 +18,10 @@ public sealed class NetlifyOpenApiClientUtil : INetlifyOpenApiClientUtil
 
     public NetlifyOpenApiClientUtil(INetlifyOpenApiHttpClient httpClientUtil)
     {
-        _client = new AsyncSingleton<NetlifyOpenApiClient>(async token =>
+        _client = new AsyncSingleton<NetlifyOpenApiClient>(httpClientUtil, static async (state, token) =>
         {
-            HttpClient httpClient = await httpClientUtil.Get(token).NoSync();
+            var clientProvider = (INetlifyOpenApiHttpClient)state;
+            HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
             var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient);
 
