@@ -14,6 +14,7 @@ namespace Soenneker.Netlify.OpenApiClientUtil;
 /// <inheritdoc cref="INetlifyOpenApiClientUtil" />
 public sealed class NetlifyOpenApiClientUtil : INetlifyOpenApiClientUtil
 {
+    private static readonly AnonymousAuthenticationProvider _authenticationProvider = new();
     private readonly AsyncSingleton<NetlifyOpenApiClient> _client;
 
     public NetlifyOpenApiClientUtil(INetlifyOpenApiHttpClient httpClientUtil)
@@ -23,7 +24,7 @@ public sealed class NetlifyOpenApiClientUtil : INetlifyOpenApiClientUtil
             var clientProvider = (INetlifyOpenApiHttpClient)state;
             HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
-            var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient);
+            var requestAdapter = new HttpClientRequestAdapter(_authenticationProvider, httpClient: httpClient);
 
             return new NetlifyOpenApiClient(requestAdapter);
         });
